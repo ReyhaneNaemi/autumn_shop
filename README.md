@@ -166,82 +166,83 @@
 ---
 
 ## 🏗 ساختار پروژه
+
+```text
 autumn_shop/
 │
-├── 📁 config/ # تنظیمات اصلی پروژه
-│ ├── settings.py # تنظیمات Django
-│ ├── urls.py # URLهای اصلی
-│ ├── wsgi.py
-│ └── asgi.py
+├── 📁 config/                    # تنظیمات اصلی پروژه
+│   ├── settings.py               # تنظیمات Django
+│   ├── urls.py                   # URLهای اصلی
+│   ├── wsgi.py
+│   └── asgi.py
 │
-├── 📁 users/ # اپ کاربران
-│ ├── migrations/
-│ ├── utils/
-│ │ ├── captcha.py # تولید کپچا
-│ │ └── user_ip.py # گرفتن IP کاربر
-│ ├── admin.py
-│ ├── forms.py # فرم‌های ثبت‌نام/لاگین
-│ ├── models.py # مدل user_register
-│ ├── urls.py
-│ └── views.py # ویوهای auth
+├── 📁 users/                     # اپ کاربران
+│   ├── migrations/
+│   ├── utils/
+│   │   ├── captcha.py            # تولید کپچا
+│   │   └── user_ip.py            # گرفتن IP کاربر
+│   ├── admin.py
+│   ├── forms.py                  # فرم‌های ثبت‌نام/لاگین
+│   ├── models.py                 # مدل user_register
+│   ├── urls.py
+│   └── views.py                  # ویوهای auth
 │
-├── 📁 autumn_products/ # اپ محصولات
-│ ├── migrations/
-│ ├── admin.py
-│ ├── models.py # مدل‌های Category, Product
-│ ├── urls.py
-│ └── views.py # home, category, product_detail
+├── 📁 autumn_products/           # اپ محصولات
+│   ├── migrations/
+│   ├── admin.py
+│   ├── models.py                 # مدل‌های Category, Product
+│   ├── urls.py
+│   └── views.py                  # home, category, product_detail
 │
-├── 📁 templates/ # قالب‌های HTML
-│ ├── base.html
-│ ├── home.html
-│ ├── register.html
-│ ├── otp.html
-│ ├── login.html
-│ ├── forgot_password.html
-│ ├── forgot_verify.html
-│ ├── forgot_reset.html
-│ ├── contact.html
-│ ├── category.html
-│ ├── product_detail.html
-│ │
-│ └── emails/ # قالب‌های ایمیل
-│ ├── autumn_email.html
-│ └── autumn_reset_email.html
+├── 📁 templates/                 # قالب‌های HTML
+│   ├── base.html
+│   ├── home.html
+│   ├── register.html
+│   ├── otp.html
+│   ├── login.html
+│   ├── forgot_password.html
+│   ├── forgot_verify.html
+│   ├── forgot_reset.html
+│   ├── contact.html
+│   ├── category.html
+│   ├── product_detail.html
+│   │
+│   └── emails/                   # قالب‌های ایمیل
+│       ├── autumn_email.html
+│       └── autumn_reset_email.html
 │
-├── 📁 static/ # فایل‌های استاتیک
-│ ├── css/
-│ │ ├── style.css # استایل اصلی
-│ │ ├── login.css
-│ │ ├── register.css
-│ │ ├── forgot.css
-│ │ ├── contact.css
-│ │ └── home.css
-│ ├── js/
-│ │ ├── autumn.js # Master JS
-│ │ └── modules/
-│ │ ├── auth.js
-│ │ ├── forgot.js
-│ │ ├── slider.js
-│ │ ├── cart.js
-│ │ └── ...
-│ └── images/
+├── 📁 static/                    # فایل‌های استاتیک
+│   ├── css/
+│   │   ├── style.css             # استایل اصلی
+│   │   ├── login.css
+│   │   ├── register.css
+│   │   ├── forgot.css
+│   │   ├── contact.css
+│   │   └── home.css
+│   ├── js/
+│   │   ├── autumn.js             # Master JS
+│   │   └── modules/
+│   │       ├── auth.js
+│   │       ├── forgot.js
+│   │       ├── slider.js
+│   │       ├── cart.js
+│   │       └── ...
+│   └── images/
 │
-├── 📁 media/ # آپلودهای کاربر
+├── 📁 media/                     # آپلودهای کاربر
 │
-├── 📁 docs/ # مستندات و تصاویر
-│ └── images/
+├── 📁 docs/                      # مستندات و تصاویر
+│   └── images/
 │
-├── .env # متغیرهای محیطی (مخفی)
-├── .env.example # نمونه
+├── .env                          # متغیرهای محیطی (مخفی)
+├── .env.example                  # نمونه
 ├── .gitignore
 ├── manage.py
 ├── pyproject.toml
 ├── uv.lock
 ├── README.md
-└── db.sqlite3 # دیتابیس
-
-text
+└── db.sqlite3                    # دیتابیس
+```
 
 ---
 
@@ -258,48 +259,74 @@ text
 ```bash
 git clone https://github.com/your-username/autumn_shop.git
 cd autumn_shop
-قدم ۲: نصب پکیج‌ها
-bash
-uv sync
-# یا: uv pip install -r requirements.txt
-قدم ۳: تنظیم .env
-bash
-cp .env.example .env
-فایل .env رو باز کن و مقادیر رو بذار:
+```
 
-env
+### قدم ۲: نصب پکیج‌ها
+
+```bash
+uv sync
+# یا:
+uv pip install -r requirements.txt
+```
+
+### قدم ۳: تنظیم `.env`
+
+```bash
+cp .env.example .env
+```
+
+فایل `.env` رو باز کن و مقادیر رو بذار:
+
+```env
 SECRET_KEY=your-secret-key-here
 DEBUG=True
 EMAIL_HOST_USER=your-email@gmail.com
 EMAIL_HOST_PASSWORD=your-app-password
-قدم ۴: Migrate
-bash
+```
+
+### قدم ۴: Migrate
+
+```bash
 uv run python manage.py makemigrations
 uv run python manage.py migrate
-قدم ۵: ساخت Superuser
-bash
+```
+
+### قدم ۵: ساخت Superuser
+
+```bash
 uv run python manage.py createsuperuser
-قدم ۶: اجرا
-bash
+```
+
+### قدم ۶: اجرا
+
+```bash
 uv run python manage.py runserver
-حالا برو: http://127.0.0.1:8000 🎉
+```
 
-🔐 امنیت
-این پروژه با رعایت استانداردهای OWASP Top 10 ساخته شده:
+**حالا برو:** [http://127.0.0.1:8000](http://127.0.0.1:8000) 🎉
 
-تهدید	راه‌حل پیاده‌سازی‌شده
-SQL Injection	Django ORM (خودکار)
-XSS	strip_tags + Django Templates Auto-Escape
-CSRF	{% csrf_token %} + CsrfViewMiddleware
-Brute Force	Rate Limiting + محدودیت ۵ تلاش OTP
-Timing Attack	secrets.compare_digest
-Password Leak	make_password + set_password (PBKDF2)
-OTP Brute Force	محدودیت ۵ تلاش + انقضا ۳ دقیقه
-Bot Attacks	کپچا + Honeypot
-Session Hijacking	Django Session Framework
-Information Disclosure	عدم نمایش خطاهای داخلی
-🛡 کدهای امنیتی کلیدی
-python
+---
+
+## 🔐 امنیت
+
+این پروژه با رعایت استانداردهای **OWASP Top 10** ساخته شده:
+
+| تهدید | راه‌حل پیاده‌سازی‌شده |
+|---|---|
+| **SQL Injection** | Django ORM (خودکار) |
+| **XSS** | `strip_tags` + Django Templates Auto-Escape |
+| **CSRF** | `{% csrf_token %}` + `CsrfViewMiddleware` |
+| **Brute Force** | Rate Limiting + محدودیت ۵ تلاش OTP |
+| **Timing Attack** | `secrets.compare_digest` |
+| **Password Leak** | `make_password` + `set_password` (PBKDF2) |
+| **OTP Brute Force** | محدودیت ۵ تلاش + انقضا ۳ دقیقه |
+| **Bot Attacks** | کپچا + Honeypot |
+| **Session Hijacking** | Django Session Framework |
+| **Information Disclosure** | عدم نمایش خطاهای داخلی |
+
+### 🛡 کدهای امنیتی کلیدی
+
+```python
 # OTP امن (کریپتوگرافی)
 otp = f"{secrets.randbelow(1000000):06d}"
 
@@ -315,50 +342,63 @@ user.set_password(password)
 
 # پاکسازی ورودی
 contact_msg.name = strip_tags(contact_msg.name)
-🎨 طراحی و UI
-🎨 پالت رنگی
-رنگ	کد	استفاده
-🍒 Cherry Red	#c41e3a	Accent اصلی
-🍂 Autumn Orange	#d35400	Hover، Gradient
-🌰 Dark Brown	#2c1810	Background تیره
-🌾 Cream	#fdfbf7	Background روشن
-🍁 Warm Orange	#e67e22	Buttons
-🌿 Sage Green	#22c55e	Success
-✨ افکت‌های بصری
-Glassmorphism: backdrop-filter: blur(30px)
+```
 
-Gradient Buttons: linear-gradient(135deg, #c0392b, #e67e22)
+---
 
-Smooth Transitions: cubic-bezier(0.16, 1, 0.3, 1)
+## 🎨 طراحی و UI
 
-Particle Animations: Canvas-based
+### 🎨 پالت رنگی
 
-Magnetic Buttons: JS-powered
+| رنگ | کد | استفاده |
+|---|---|---|
+| 🍒 Cherry Red | `#c41e3a` | Accent اصلی |
+| 🍂 Autumn Orange | `#d35400` | Hover، Gradient |
+| 🌰 Dark Brown | `#2c1810` | Background تیره |
+| 🌾 Cream | `#fdfbf7` | Background روشن |
+| 🍁 Warm Orange | `#e67e22` | Buttons |
+| 🌿 Sage Green | `#22c55e` | Success |
 
-📱 Responsive
-Desktop: ≥ 768px (دو ستونه)
+### ✨ افکت‌های بصری
 
-Tablet: 480-768px (تک‌ستونه)
+- **Glassmorphism:** `backdrop-filter: blur(30px)`
+- **Gradient Buttons:** `linear-gradient(135deg, #c0392b, #e67e22)`
+- **Smooth Transitions:** `cubic-bezier(0.16, 1, 0.3, 1)`
+- **Particle Animations:** Canvas-based
+- **Magnetic Buttons:** JS-powered
 
-Mobile: < 480px (بهینه‌سازی شده)
+### 📱 Responsive
 
-📚 مستندات API
-مسیرهای اصلی
-Method	URL	توضیح
-GET	/	صفحه اصلی
-GET/POST	/register/	ثبت‌نام
-GET/POST	/otp/	تأیید کد
-GET/POST	/login/	ورود
-GET/POST	/forgot-password/	فراموشی رمز — مرحله ۱
-GET/POST	/forgot-password/verify/<token>/	تأیید OTP
-GET/POST	/forgot-password/reset/<token>/	رمز جدید
-GET	/forgot-password/resend/<token>/	ارسال مجدد
-GET/POST	/contact/	تماس با ما
-GET	/captcha-image/	تصویر کپچا
-GET	/category/<slug>/	محصولات دسته
-GET	/product/<slug>/	جزئیات محصول
-🧪 تست
-bash
+- **Desktop:** ≥ 768px (دو ستونه)
+- **Tablet:** 480-768px (تک‌ستونه)
+- **Mobile:** < 480px (بهینه‌سازی شده)
+
+---
+
+## 📚 مستندات API
+
+### مسیرهای اصلی
+
+| Method | URL | توضیح |
+|---|---|---|
+| `GET` | `/` | صفحه اصلی |
+| `GET/POST` | `/register/` | ثبت‌نام |
+| `GET/POST` | `/otp/` | تأیید کد |
+| `GET/POST` | `/login/` | ورود |
+| `GET/POST` | `/forgot-password/` | فراموشی رمز — مرحله ۱ |
+| `GET/POST` | `/forgot-password/verify/<token>/` | تأیید OTP |
+| `GET/POST` | `/forgot-password/reset/<token>/` | رمز جدید |
+| `GET` | `/forgot-password/resend/<token>/` | ارسال مجدد |
+| `GET/POST` | `/contact/` | تماس با ما |
+| `GET` | `/captcha-image/` | تصویر کپچا |
+| `GET` | `/category/<slug>/` | محصولات دسته |
+| `GET` | `/product/<slug>/` | جزئیات محصول |
+
+---
+
+## 🧪 تست
+
+```bash
 # اجرای همه تست‌ها
 uv run python manage.py test
 
@@ -367,45 +407,46 @@ uv run python manage.py test users
 
 # با verbose
 uv run python manage.py test --verbosity=2
-🤝 مشارکت
+```
+
+---
+
+## 🤝 مشارکت
+
 از مشارکت شما استقبال می‌کنیم! برای مشارکت:
 
-Fork کن
+1. Fork کن
+2. Branch بساز (`git checkout -b feature/amazing-feature`)
+3. Commit کن (`git commit -m 'Add amazing feature'`)
+4. Push کن (`git push origin feature/amazing-feature`)
+5. Pull Request بده
 
-Branch بساز (git checkout -b feature/amazing-feature)
+---
 
-Commit کن (git commit -m 'Add amazing feature')
+## 📄 لایسنس
 
-Push کن (git push origin feature/amazing-feature)
+این پروژه تحت لایسنس **MIT** منتشر شده است. برای اطلاعات بیشتر [LICENSE](LICENSE) را ببینید.
 
-Pull Request بده
+---
 
-📄 لایسنس
-این پروژه تحت لایسنس MIT منتشر شده است. برای اطلاعات بیشتر LICENSE را ببینید.
+## 👨‍💻 سازنده
 
-👨‍💻 سازنده
 <div align="center">
-Reza Yahmadi
 
-https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white
-https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white
-https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white
+**Reyhane Naemi**
+
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/your-profile)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:reza.yahmadi63@gmail.com)
 
 </div>
+
+---
+
 <div align="center">
-🍂 ساخته شده با عشق و پاییز
+
+### 🍂 ساخته شده با عشق و پاییز
+
 ⭐ اگه این پروژه رو دوست داشتی، یه ستاره بده! ⭐
 
-</div> ```
-🎯 چطور استفاده کنی؟
-فایل README.md توی روت پروژه بساز
-
-کل این متن رو کپی کن و توش پیست کن
-
-جاهای your-username رو با اسم کاربری گیت‌هابت عوض کن
-
-تصاویر رو توی docs/images/ بذار (اسکرین‌شات‌ها)
-
-همین. README حرفه‌ای آماده‌ست. ✅🍂
-
-موفق باشی 🍀
+</div>
