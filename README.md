@@ -433,6 +433,10 @@ uv run python manage.py test --verbosity=2
 
 <div align="center">
 
+=======
+Reyhane Naemi
+ 
+
 **Reyhane Naemi**
 
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/your-username)
@@ -449,4 +453,8 @@ uv run python manage.py test --verbosity=2
 
 ⭐ اگه این پروژه رو دوست داشتی، یه ستاره بده! ⭐
 
+
 </div>
+=======
+</div> 
+
