@@ -1,0 +1,21 @@
+/* =========================================================
+   🍂 AUTUMN — Master CSS (Imports only)
+   ========================================================= */
+
+@import url('base/tokens.css');
+@import url('base/reset.css');
+@import url('base/layout.css');
+@import url('base/components.css');
+@import url('base/header-footer.css');
+@import url('base/toast.css');
+/* 🎯 Canvas برگ‌های پس‌زمینه */
+#autumn-particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1; /* پشت همه چیز */
+    opacity: 0.6;
+}

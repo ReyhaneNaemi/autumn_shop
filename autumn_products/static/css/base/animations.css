@@ -1,0 +1,117 @@
+/* =========================================================
+   🎯 AUTUMN ANIMATIONS (فاز ۱)
+   ========================================================= */
+
+/* ---------- 1. انیمیشن ورود کارت‌ها با اسکرول (Staggered) ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- 2. افکت پارالاکس در هیرو ---------- */
+.hero__content {
+    transition: transform 0.1s ease-out;
+}
+
+/* ---------- 3. افکت هاور حرفه‌ای روی کارت‌ها ---------- */
+.card__media {
+    overflow: hidden; /* برای اینکه عکس از کادر بیرون نزنه */
+}
+
+.card__media img {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .card__media img {
+    transform: scale(1.1) rotate(1deg); /* عکس بزرگ‌تر و کمی می‌چرخه */
+}
+
+/* 🎯 دکمه خرید از پایین سُر می‌خوره بالا */
+.card__actions {
+    transform: translateY(120%);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .card__actions {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* ---------- 4. لودینگ اسکلتی (Skeleton) ---------- */
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-raised) 50%, var(--bg-elevated) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* کارت اسکلتی (وقتی عکس هنوز لود نشده) */
+.card--skeleton .card__media {
+    height: 260px;
+    background: var(--bg-raised);
+    position: relative;
+    overflow: hidden;
+}
+.card--skeleton .card__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+    animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ---------- 5. انیمیشن‌های تکمیلی (فرم و محصول) ---------- */
+.contact-form__group {
+    transition: all 0.3s ease;
+}
+.contact-form__group.is-focused {
+    transform: translateY(-2px);
+}
+.contact-form__group .form-control {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contact-form__group.is-focused .form-control {
+    border-color: var(--accent-600);
+    box-shadow: 0 0 0 4px rgba(192, 57, 43, 0.15);
+}
+
+.product-layout {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-layout.is-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- 6. انیمیشن دکمه‌ها ---------- */
+.btn--primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(192, 57, 43, 0.5), var(--shadow-glow);
+}
+
+/* ---------- 7. اسکرول بار سفارشی ---------- */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-raised); }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--accent-500), var(--accent-600));
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--accent-600); }

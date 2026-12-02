@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تأیید کد | Autumn{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/otp.css' %}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<section class="otp-section">
+    <div class="otp-container">
+
+        <div class="otp-visual">
+            <div class="otp-visual__content">
+                <h2>🍂 Autumn</h2>
+                <p>فقط یک قدم تا عضویت در فروشگاه Autumn باقی مانده!</p>
+                <ul class="otp-visual__features">
+                    <li><i class="fa fa-shield"></i><span>ارسال امن کد تأیید</span></li>
+                    <li><i class="fa fa-clock-o"></i><span>اعتبار کد فقط ۳ دقیقه</span></li>
+                    <li><i class="fa fa-refresh"></i><span>امکان تلاش مجدد در ثبت‌نام</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="otp-form-box">
+            <div class="otp-header">
+                <h1 class="otp-title">تأیید شماره موبایل</h1>
+                <p class="otp-subtitle">کد ۶ رقمی ارسال‌شده به موبایل خود را وارد کنید 📱</p>
+            </div>
+
+            <form method="post" class="otp-form" id="otpForm" novalidate>
+                {% csrf_token %}
+
+                {% if wrong %}
+                    <div class="otp-alert">کد وارد شده اشتباه یا منقضی شده است. دوباره تلاش کنید.</div>
+                {% endif %}
+
+                <div class="otp-inputs">
+                    <input type="text" name="entry1" id="entry1" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" required>
+                    <input type="text" name="entry2" id="entry2" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="entry3" id="entry3" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="entry4" id="entry4" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="entry5" id="entry5" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                    <input type="text" name="entry6" id="entry6" maxlength="1" inputmode="numeric" pattern="[0-9]" required>
+                </div>
+
+                <p class="otp-timer" id="otpTimer">⏳ اعتبار کد: ۰۳:۰۰</p>
+
+                <button type="submit" class="btn btn--primary btn--block btn--lg otp-submit-btn">
+                    <i class="fa fa-check"></i> تأیید و ساخت حساب
+                </button>
+            </form>
+
+            <div class="otp-footer">
+                <p>کد را دریافت نکردید؟ <a href="{% url 'register-page' %}">ثبت‌نام مجدد</a></p>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module">
+    import { initAuthAnimations, initOtpInputs, initOtpPage } from "{% static 'js/modules/auth.js' %}";
+    initAuthAnimations();
+    initOtpInputs();
+    initOtpPage();
+</script>
+{% endblock %}
