@@ -1,0 +1,411 @@
+/* =========================================================
+   🎯 CONTACT PAGE (ارتباط با ما) — Styled like Auth
+   ========================================================= */
+
+.contact-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: radial-gradient(circle at 10% 20%, rgba(139, 26, 26, 0.15), transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(192, 57, 43, 0.1), transparent 40%);
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 1000px;
+    width: 100%;
+    background: var(--bg-glass);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 40px rgba(192, 57, 43, 0.15);
+    animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUpFade {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* سمت راست: فرم */
+.contact-form-box {
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.contact-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--text-base);
+    margin-bottom: 8px;
+}
+
+.contact-subtitle {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.contact-form__group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-form__group label {
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text-base);
+}
+
+/* =========================================================
+   🎯 استایل مشترک برای همه فیلدها (Input, Textarea, Select)
+   ========================================================= */
+.contact-form__group .form-control {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(92, 22, 22, 0.25); /* شیشه‌ای تیره هماهنگ با تم */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(217, 138, 138, 0.3);
+    border-radius: 12px;
+    color: #fff5f0;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.contact-form__group .form-control::placeholder {
+    color: #a78b7d;
+    font-weight: 400;
+}
+
+.contact-form__group .form-control:hover {
+    background: rgba(217, 138, 138, 0.15);
+    border-color: #d98a8a;
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 20px rgba(217, 138, 138, 0.15);
+}
+
+.contact-form__group .form-control:focus {
+    outline: none;
+    background: rgba(92, 22, 22, 0.4);
+    border-color: #d98a8a;
+    box-shadow: 0 0 0 4px rgba(217, 138, 138, 0.15);
+    transform: translateY(-2px);
+}
+
+/* مخصوص فیلد موضوع (Select) */
+.contact-form select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-left: 44px; /* جا برای فلش سمت چپ */
+    cursor: pointer;
+    
+    /* فلش چری */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d98a8a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat;
+    background-position: left 16px center;
+    background-size: 14px 14px;
+}
+
+/* حالت خالی (placeholder) برای سلکت */
+.contact-form select.form-control:invalid {
+    color: #a78b7d;
+    font-style: normal;
+    font-weight: 400;
+}
+
+/* گزینه‌های باز شده سلکت */
+.contact-form select.form-control option {
+    background: #5c1616;
+    color: #fff5f0;
+    padding: 12px;
+}
+
+.contact-submit-btn {
+    margin-top: 12px;
+}
+
+/* سمت چپ: بخش گرافیکی (نور چرخان) */
+.contact-visual {
+    background: linear-gradient(135deg, var(--accent-500), #2d0a0a);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+}
+
+.contact-visual::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent 0%, rgba(255,255,255,0.1) 25%, transparent 50%);
+    animation: rotate-glow 10s linear infinite;
+}
+
+@keyframes rotate-glow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.contact-visual__content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-align: center;
+}
+
+.contact-visual__content h2 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.contact-visual__content p {
+    font-size: var(--fs-lg);
+    opacity: 0.9;
+    margin-bottom: 32px;
+    line-height: 1.8;
+}
+
+.contact-visual__features {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-visual__features li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--fs-md);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.contact-visual__features li:hover {
+    transform: translateX(-5px);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.contact-visual__features i {
+    color: #4caf50;
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    .contact-visual {
+        display: none;
+    }
+    .contact-form-box {
+        padding: 32px 24px;
+    }
+    .contact-form__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* ===== فیلدهای الزامی ===== */
+.req { color: #e11d48; font-weight: bold; }
+
+/* ===== شمارنده کاراکتر ===== */
+.char-count {
+    display: block;
+    text-align: left;
+    font-size: .78rem;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+/* ============================================================
+   🍒 کپچای چری تیره — شیشه‌ای لوکس (رادیوهای سفارشی)
+   ============================================================ */
+.leaf-captcha__box {
+    background: rgba(92, 22, 22, 0.15);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(217, 138, 138, 0.25);
+    border-radius: 16px;
+    padding: 18px 20px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 8px 24px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.leaf-captcha__box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent 0%, rgba(217, 138, 138, 0.05) 25%, transparent 50%);
+    animation: captcha-rotate 12s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes captcha-rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.leaf-captcha__question {
+    display: block;
+    font-weight: 600;
+    color: #fff5f0;
+    margin-bottom: 16px;
+    font-size: .95rem;
+    letter-spacing: .3px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.leaf-captcha__options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.leaf-option {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 245, 240, 0.05);
+    border: 1px solid rgba(217, 138, 138, 0.2);
+    border-radius: 999px;
+    padding: 8px 16px 8px 14px;
+    cursor: pointer;
+    font-size: .88rem;
+    color: #fff5f0;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+    user-select: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.leaf-option:hover {
+    background: rgba(217, 138, 138, 0.18);
+    border-color: #d98a8a;
+    transform: translateY(-3px);
+    box-shadow:
+        0 8px 20px rgba(217, 138, 138, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.leaf-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+}
+
+.leaf-option__dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(217, 138, 138, 0.5);
+    background: transparent;
+    flex-shrink: 0;
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.leaf-option__dot::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: #5c1616;
+    transform: translate(-50%, -50%);
+    transition: all .3s cubic-bezier(.4, 0, .2, 1);
+}
+
+.leaf-option:has(input:checked) {
+    background: linear-gradient(135deg, #d98a8a, #c97272);
+    border-color: #fff5f0;
+    color: #4d0d0d;
+    font-weight: 700;
+    box-shadow:
+        0 0 0 3px rgba(217, 138, 138, 0.25),
+        0 8px 20px rgba(217, 138, 138, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px) scale(1.02);
+}
+
+.leaf-option:has(input:checked) .leaf-option__dot {
+    border-color: #fff5f0;
+    background: #fff5f0;
+    box-shadow: 0 0 8px rgba(255, 245, 240, 0.5);
+}
+
+.leaf-option:has(input:checked) .leaf-option__dot::after {
+    width: 10px;
+    height: 10px;
+    background: #5c1616;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.leaf-option input[type="radio"]:focus-visible + .leaf-option__dot {
+    box-shadow: 0 0 0 4px rgba(255, 245, 240, 0.3);
+}
+
+/* ===== دکمه غیرفعال ===== */
+.btn.is-disabled,
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    filter: grayscale(.4);
+}

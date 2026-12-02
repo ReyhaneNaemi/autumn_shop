@@ -1,0 +1,270 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}🍂 Autumn{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 🎯 Favicon -->
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- 🎯 استایل اصلی سایت -->
+    <link rel="stylesheet" href="{% static 'css/autumn.css' %}">
+    
+    <!-- 🎯 بلاک برای استایل‌های اختصاصی هر صفحه -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<a href="#main" class="skip-link">پرش به محتوای اصلی</a>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="site-header">
+    <div class="header-top">
+        <div class="container">
+            <ul>
+                <li><a href="#">پرفروش‌ها</a></li>
+                <li><a href="#">ایده‌های هدیه</a></li>
+                <li><a href="#">جدیدترین‌ها</a></li>
+                <li><a href="#">پیشنهادهای ویژه</a></li>
+                <li><a href="{% url 'contact' %}">ارتباط با ما</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container site-header__main">
+        <a href="{% url 'home' %}" class="brand">🍂 Autumn</a>
+
+        <nav aria-label="ناوبری اصلی">
+            <ul class="nav-menu">
+                <li>
+                    <a href="{% url 'home' %}">
+                        <i class="fa fa-home"></i>
+                        <span>خانه</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'contact' %}">
+                        <i class="fa fa-envelope"></i>
+                        <span>ارتباط با ما</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <!-- مگا-منو -->
+            <div class="mega-menu">
+                <button class="mega-menu__trigger" type="button">
+                    <i class="fa fa-th-large"></i>
+                    <span>دسته‌بندی‌ها</span>
+                    <i class="fa fa-chevron-down"></i>
+                </button>
+                <div class="mega-menu__panel">
+                    <div class="mega-menu__arrow"></div>
+                    <div class="mega-menu__grid">
+                        {% for cat in all_categories %}
+                        <a href="{% url 'category' cat.slug %}" class="mega-item">
+                            <span class="mega-item__icon">{{ cat.icon }}</span>
+                            <span class="mega-item__name">{{ cat.name }}</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <i class="fa fa-search"></i>
+                <input type="search" placeholder="جستجو..." aria-label="جستجو">
+            </div>
+
+            <button class="icon-btn" type="button" aria-label="سبد خرید" data-cart-toggle>
+                <i class="fa fa-shopping-cart"></i>
+                <span class="icon-btn__badge" data-cart-count>0</span>
+            </button>
+
+            <!-- 🎯 بخش کاربر با منوی شناور گوگولی -->
+            <div class="user-dropdown">
+                <button class="icon-btn" type="button" aria-label="حساب کاربری">
+                    <i class="fa fa-user"></i>
+                </button>
+                
+                <div class="user-dropdown__panel">
+                    <div class="user-dropdown__arrow"></div>
+                    
+                    <!-- آواتار گوگولی -->
+                    <div class="user-dropdown__avatar">
+                        <i class="fa fa-user-astronaut"></i>
+                    </div>
+                    
+                    <h4 class="user-dropdown__title">خوش آمدید! 👋</h4>
+                    <p class="user-dropdown__text">برای خرید و ثبت سفارش وارد شوید.</p>
+                    
+                    <!-- خط جداکننده -->
+                    <div class="user-dropdown__divider"></div>
+        
+                    <div class="user-dropdown__actions">
+                        <!-- 🎯 لینک ورود -->
+                        <a href="{% url 'login-page' %}" class="btn btn--primary btn--block user-btn-login">
+                            <i class="fa fa-sign-in-alt"></i> ورود به حساب
+                        </a>
+                        
+                        <!-- 🎯 لینک ثبت‌نام -->
+                        <a href="{% url 'register-page' %}" class="btn btn--ghost btn--block user-btn-register">
+                            <i class="fa fa-user-plus"></i> ساخت حساب جدید
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ============================================
+     HERO (ویدیو)
+     ============================================ -->
+{% block hero %}
+<section class="hero">
+    <img class="hero__gif" src="{% static 'videos/banner_shop.gif' %}" alt="Banner">
+    <div class="hero__overlay"></div>
+    
+    <div class="hero__content">
+        <p class="hero__eyebrow">مجموعه جدید ۱۴۰۴</p>
+        <h1 class="hero__title">دکور خانه‌ات را <em>دوباره</em> بساز</h1>
+        <p class="hero__lead">محصولات منتخب، دست‌ساز، با ضمانت اصالت.</p>
+        <div class="hero__cta">
+            <a href="#products" class="btn btn--primary btn--lg">شروع خرید</a>
+            <a href="#" class="btn btn--ghost btn--lg">مشاهده کالکشن</a>
+        </div>
+    </div>
+
+    <!-- نورهای شناور -->
+    <div class="hero__glows" aria-hidden="true">
+        <span class="hero__glow hero__glow--1"></span>
+        <span class="hero__glow hero__glow--2"></span>
+        <span class="hero__glow hero__glow--3"></span>
+    </div>
+</section>
+{% endblock %}
+
+<!-- ============================================
+     MAIN CONTENT
+     ============================================ -->
+<main id="main">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>🍂 Autumn</h3>
+                <p>مجموعه‌ای منتخب از محصولات دکوری لوکس با کیفیت بی‌نظیر.</p>
+            </div>
+            <div class="footer-col">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">خانه</a></li>
+                    <li><a href="#">فروشگاه</a></li>
+                    <li><a href="#">درباره ما</a></li>
+                    <li><a href="{% url 'contact' %}">ارتباط با ما</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>دسته‌بندی‌ها</h3>
+                <ul>
+                    {% for cat in all_categories %}
+                    <li><a href="{% url 'category' cat.slug %}">{{ cat.icon }} {{ cat.name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>ارتباط با ما</h3>
+                <p>📞 ۰۹۱۲ ۰۰۰ ۰۰۰۰</p>
+                <p>✉️ info@autumn.ir</p>
+                <a href="{% url 'contact' %}" class="footer-contact-btn">تماس با ما</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© ۱۴۰۴ Autumn — تمامی حقوق محفوظ است.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ============================================
+     CART DRAWER (کشوی سبد خرید)
+     ============================================ -->
+<div class="cart-drawer-overlay" data-cart-close></div>
+<aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer__header">
+        <h2><i class="fa fa-shopping-cart"></i> سبد خرید</h2>
+        <button class="cart-drawer__close" type="button" data-cart-close>
+            <i class="fa fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="cart-drawer__body" id="cart-drawer-body">
+        <div class="cart-empty" id="cart-empty" style="display: none;">
+            <i class="fa fa-shopping-basket"></i>
+            <p>سبد خرید شما خالی است.</p>
+            <a href="{% url 'home' %}" class="btn btn--primary">شروع خرید</a>
+        </div>
+        <ul class="cart-items" id="cart-items"></ul>
+    </div>
+    
+    <div class="cart-drawer__footer">
+        <div class="cart-total">
+            <span>جمع کل:</span>
+            <strong id="cart-total-price">۰ تومان</strong>
+        </div>
+        <a href="#" class="btn btn--primary btn--block btn--lg">
+            <i class="fa fa-check"></i> تسویه حساب
+        </a>
+    </div>
+</aside>
+
+<!-- 🍂 ظرف پیام‌های شیک (Toast Container) -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- 🍂 مخفی کردن پیام‌های جنگو برای خواندن در جاوااسکریپت -->
+<div style="display: none;" id="django-messages">
+    {% if messages %}
+        {% for message in messages %}
+            <span class="django-message" data-text="{{ message }}" data-type="{{ message.tags }}"></span>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<!-- ============================================
+     SCRIPTS
+     ============================================ -->
+<script type="module" src="{% static 'js/autumn.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<!-- 🍂 فعال‌سازی پیام‌های Toast در همه صفحات -->
+<script type="module">
+    import { initToastMessages } from "{% static 'js/modules/auth.js' %}";
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        initToastMessages();
+    });
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

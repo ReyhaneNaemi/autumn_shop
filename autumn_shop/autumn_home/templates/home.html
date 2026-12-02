@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}🍂 Autumn — فروشگاه دکوری لوکس{% endblock %}
+
+{% block content %}
+
+{% for section in sections %}
+<section class="section">
+    <div class="container">
+        <div class="section__header">
+            <h2 class="section__title">{{ section.title }}</h2>
+            <a href="{% url 'category' section.slug %}" class="section__link">
+                مشاهده همه <i class="fa fa-arrow-left"></i>
+            </a>
+        </div>
+
+        <div class="slider" data-slider data-autoplay="true" data-interval="4000">
+            <div class="slider__track" data-slider-track>
+                {% for slide in section.slides %}
+                <div class="slider__slide">
+                    {% for product in slide %}
+                    <article class="card">
+                        <!-- 🎯 تگ تخفیف یا جدید -->
+                        {% if product.discount %}
+                            <span class="card__badge card__badge--discount"><span>٪{{ product.discount }} تخفیف</span></span>
+                        {% elif product.is_new %}
+                            <span class="card__badge card__badge--new"><span>جدید</span></span>
+                        {% endif %}
+
+                        <!-- 🎯 قلب علاقه‌مندی -->
+                        <button class="card__wishlist" type="button" data-wishlist aria-label="افزودن به علاقه‌مندی">
+                            <i class="fa fa-heart"></i>
+                        </button>
+
+                        <!-- 🎯 عکس محصول -->
+                        <a href="{% url 'product_detail' product.slug %}" class="card__media">
+                            {% if product.img %}
+                                <img src="{{ product.img.url }}" alt="{{ product.name }}" loading="lazy">
+                            {% endif %}
+                        </a>
+
+                        <!-- 🎯 بدنه کارت -->
+                        <div class="card__body">
+                            <h3 class="card__title">
+                                <a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a>
+                            </h3>
+
+                            <div class="card__rating">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= product.stars_filled %}
+                                        <i class="fa fa-star filled"></i>
+                                    {% else %}
+                                        <i class="fa fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                                <span class="review-count">({{ product.review_count }})</span>
+                            </div>
+
+                            <p class="card__price">
+                                {% if product.old_price %}<del>{{ product.old_price|floatformat:0 }} تومان</del>{% endif %}
+                                <strong>{{ product.price|floatformat:0 }} تومان</strong>
+                            </p>
+                        </div>
+
+                        <!-- 🎯 نوار دکمه خرید -->
+                        <div class="card__actions">
+                            <button class="btn btn--primary" type="button" data-add-to-cart="{{ product.id }}" {% if not product.is_available %}disabled{% endif %}>
+                                <i class="fa fa-cart-plus"></i>
+                                {% if product.is_available %}افزودن به سبد{% else %}ناموجود{% endif %}
+                            </button>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+            
+            <button class="slider__nav slider__nav--prev" type="button" data-slider-prev aria-label="قبلی">
+                <i class="fa fa-chevron-right"></i>
+            </button>
+            <button class="slider__nav slider__nav--next" type="button" data-slider-next aria-label="بعدی">
+                <i class="fa fa-chevron-left"></i>
+            </button>
+            
+            <div class="slider__dots" data-slider-dots></div>
+        </div>
+    </div>
+</section>
+{% empty %}
+<section class="section">
+    <div class="container">
+        <p class="empty-state">هنوز محصولی اضافه نشده است.</p>
+    </div>
+</section>
+{% endfor %}
+
+<!-- بخش آمار -->
+<section class="section">
+    <div class="container">
+        <div class="stats">
+            <div class="stat">
+                <span class="stat__num" data-count-to="12000">۱۲,۰۰۰+</span>
+                <span class="stat__label">مشتری راضی</span>
+            </div>
+            <div class="stat">
+                <span class="stat__num" data-count-to="450">۴۵۰+</span>
+                <span class="stat__label">محصول متنوع</span>
+            </div>
+            <div class="stat">
+                <span class="stat__num" data-count-to="98">۹۸٪</span>
+                <span class="stat__label">رضایت مشتریان</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

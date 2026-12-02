@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تأیید کد | Autumn{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+    <link rel="stylesheet" href="{% static 'css/forgot.css' %}">
+{% endblock %}
+
+{% block hero %}{% endblock %}
+
+{% block content %}
+<section class="login-section">
+    <div class="login-container">
+
+        <div class="login-visual">
+            <div class="login-visual__content">
+                <h2>🍂 Autumn</h2>
+                <p>کد تأیید را وارد کن. 📩</p>
+                <ul class="login-visual__features">
+                    <li><i class="fa fa-check-circle"></i><span>کد ۶ رقمی — فقط ۳ دقیقه اعتبار</span></li>
+                    <li><i class="fa fa-check-circle"></i><span>حداکثر ۵ تلاش مجاز</span></li>
+                    <li><i class="fa fa-check-circle"></i><span>پس از تأیید، رمز جدید بذار</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="login-form-box">
+            <div class="login-header">
+                <span class="step-badge">مرحله ۲ از ۳</span>
+                <h1 class="login-title">تأیید کد</h1>
+                <p class="login-subtitle">کد ۶ رقمی که فرستادیم را وارد کنید 🍁</p>
+            </div>
+
+            <form method="post" class="login-form" id="otpResetForm" novalidate>
+                {% csrf_token %}
+
+                {% if wrong %}
+                    <div class="login-alert">
+                        کد وارد شده اشتباه است.
+                        {% if attempts_left %}— {{ attempts_left }} تلاش باقی مانده{% endif %}
+                    </div>
+                {% endif %}
+
+                <div class="otp-inputs">
+                    <input type="text" name="entry1" class="otp-input form-control" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+                    <input type="text" name="entry2" class="otp-input form-control" maxlength="1" inputmode="numeric">
+                    <input type="text" name="entry3" class="otp-input form-control" maxlength="1" inputmode="numeric">
+                    <input type="text" name="entry4" class="otp-input form-control" maxlength="1" inputmode="numeric">
+                    <input type="text" name="entry5" class="otp-input form-control" maxlength="1" inputmode="numeric">
+                    <input type="text" name="entry6" class="otp-input form-control" maxlength="1" inputmode="numeric">
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block btn--lg login-submit-btn">
+                    <i class="fa fa-check"></i> تأیید کد
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>کد را دریافت نکردید؟ <a href="{% url 'forgot-resend-page' token=token %}">ارسال مجدد</a></p>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
+
