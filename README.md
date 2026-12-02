@@ -385,7 +385,7 @@ Pull Request بده
 
 👨‍💻 سازنده
 <div align="center">
-Reza Yahmadi
+Reyhane Naemi
 
 https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white
 https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white
@@ -396,16 +396,4 @@ https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoCol
 🍂 ساخته شده با عشق و پاییز
 ⭐ اگه این پروژه رو دوست داشتی، یه ستاره بده! ⭐
 
-</div> ```
-🎯 چطور استفاده کنی؟
-فایل README.md توی روت پروژه بساز
-
-کل این متن رو کپی کن و توش پیست کن
-
-جاهای your-username رو با اسم کاربری گیت‌هابت عوض کن
-
-تصاویر رو توی docs/images/ بذار (اسکرین‌شات‌ها)
-
-همین. README حرفه‌ای آماده‌ست. ✅🍂
-
-موفق باشی 🍀
+</div> 
