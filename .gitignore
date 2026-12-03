@@ -1,77 +1,68 @@
-# ═══════════════════════════════════════════════
-#  🎯 DJANGO — autumn_shop
-# ═══════════════════════════════════════════════
-
-# ── پایتون ──
+# Python bytecode and cache
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 *$py.class
 
-# ── محیط مجازی (uv) ──
+# Virtual environments
 .venv/
 venv/
 env/
-.uv/
-.run/
+ENV/
 
-# ── دیتابیس ──
-db.sqlite3
-db.sqlite3-journal
-*.sqlite3
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 
-# ── متغیرهای محیطی (پسوردها!) ──
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+!.env.sample
 
-# ── آپلودهای کاربر ──
-/media/
-/uploads/
+# Django local database
+db.sqlite3
+db.sqlite3-journal
 
-# ── فایل‌های جمع‌شده static ──
-/staticfiles/
-/collected_static/
+# Django collected static files (keep source static assets)
+staticfiles/
 
-# ── لاگ‌ها ──
+# User-uploaded media (keep folder placeholder if needed)
+media/*
+!media/.gitkeep
+
+# Logs and runtime files
 *.log
 logs/
 
-# ── فایل تنظیمات محلی ──
-local_settings.py
-settings_local.py
+# Test, coverage, and tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
 
-# ═══════════════════════════════════════════════
-#  💻 ادیتورها و سیستم‌عامل
-# ═══════════════════════════════════════════════
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
 
-# VS Code
-.vscode/
-
-# PyCharm
-.idea/
-*.iml
-
-# Windows
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# macOS
+# OS-generated files
 .DS_Store
+Thumbs.db
+desktop.ini
 
-# ── فایل‌های موقت ──
+# Temporary and backup files
 *.bak
 *.tmp
-*.swp
-*~
+*.orig
 
-# ═══════════════════════════════════════════════
-#  ✅ استثناها (این‌ها باید commit بشن)
-# ═══════════════════════════════════════════════
-!.gitignore
-!.env.example
-!requirements.txt
-!pyproject.toml
-!uv.lock
+# Local migration backup folder (project-specific)
+users/users_migrations_backup/
